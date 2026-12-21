@@ -20,7 +20,7 @@ jobs:
 
       - name: Post PR Title Link Error Comment
         if: ${{ failure() && (steps.lint_pr_title.outputs.error_message != null) }}
-        uses: marocchino/sticky-pull-request-comment@v4.0.0
+        uses: marocchino/sticky-pull-request-comment@v4.0.2
         with:
           header: pr-title-lint-error
           message: |
@@ -36,7 +36,7 @@ jobs:
 
       - name: Delete Resolved Comment
         if: ${{ steps.lint_pr_title.outputs.error_message == null }}
-        uses: marocchino/sticky-pull-request-comment@v4.0.0
+        uses: marocchino/sticky-pull-request-comment@v4.0.2
         with:
           header: pr-title-lint-error
           delete: true
